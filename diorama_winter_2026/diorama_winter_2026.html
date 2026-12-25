@@ -633,8 +633,6 @@ function discGeometry(radius, rings, segs){
 }
 
 /* == JS:MODULES == */
-const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 /* == MOD:Orbit == */
 function createOrbit({ canvas, camera }){
   // --- Custom orbit controls (spherical, damped, pointer + keyboard) ---
@@ -643,7 +641,7 @@ function createOrbit({ canvas, camera }){
     theta: BASE_THETA, phi: BASE_PHI, radius: 26,
     tTheta: BASE_THETA, tPhi: BASE_PHI, tRadius: 26,
     minR: 14, maxR: 46, minPhi: 0.18, maxPhi: 1.45,
-    autoOrbit: !REDUCED_MOTION, dragging: false, lastX: 0, lastY: 0,
+    autoOrbit: true, dragging: false, lastX: 0, lastY: 0,
     pointers: new Map(), pinch: 0, userZoomed: false, ready: false, returning: false
   };
   // Outline of plinth and cloche, used to fit the default view to any window shape
@@ -4001,19 +3999,15 @@ function initDiorama(renderer, canvas){
         perfTime = perfFrames = 0;
       }
     }
-    // Reduced motion: slow everything autonomous down to a crawl
-    const mdt = REDUCED_MOTION ? dt * 0.12 : dt;
-    const mt = REDUCED_MOTION ? t * 0.12 : t;
-
     if (orbit.returning && Math.abs(orbit.tTheta - orbit.theta) < 0.002) orbit.returning = false;
-    if (orbit.autoOrbit && !orbit.dragging && !orbit.returning) orbit.tTheta += mdt * 0.055;
+    if (orbit.autoOrbit && !orbit.dragging && !orbit.returning) orbit.tTheta += dt * 0.055;
     applyOrbit();
     skyGroup.rotation.y = orbit.theta - SKY_REF; // pin stars/moon/aurora to the view
 
-    starMat.uniforms.uTime.value = mt;
-    sparkMat.uniforms.uTime.value = mt;
+    starMat.uniforms.uTime.value = t;
+    sparkMat.uniforms.uTime.value = t;
     post.uniforms.uTime.value = t;
-    for (const u of updaters) u(mdt, mt);
+    for (const u of updaters) u(dt, t);
 
     if (frame++ % CONFIG.quality[level].shadowEvery === 0) renderer.shadowMap.needsUpdate = true;
     renderer.info.reset();

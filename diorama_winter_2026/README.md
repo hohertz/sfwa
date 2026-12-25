@@ -120,7 +120,6 @@ Dazu kommt das **Schnauben der Rentiere**, passend zu ihrer Bewegung.
 - **Hintergrund-Tab:** Der Ton pausiert.
 - **Bildrate:** Auf Displays mit mehr als etwa 115 Hz wird höchstens mit rund 60 Bildern pro Sekunde gerendert, um Akku zu sparen. Bei 90 Hz bleibt die volle Rate erhalten.
 - **Ton-Vorbereitung:** Die Klänge werden nach dem Laden im Leerlauf vorbereitet, damit der erste Klick sie ohne Verzögerung startet.
-- **Weniger Bewegung:** Ist im System „Bewegung reduzieren“ eingestellt, laufen die Animationen stark verlangsamt, und die Auto-Rotation ist anfangs aus.
 - **Fehlerfälle:** Fehlt WebGL, lädt die 3D-Bibliothek nicht, scheitert der Aufbau der Szene oder geht der Grafikkontext verloren, erscheint eine Meldung.
 
 ### Optionen in der Adresszeile
